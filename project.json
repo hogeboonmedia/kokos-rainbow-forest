@@ -1,0 +1,86 @@
+{
+  "name": "Koko's Rainbow Forest",
+  "description": "Whimsical canvas-based children's game set in a colorful rainbow forest with custom cursor, title screen, and interactive exploration — single HTML file with Fredoka/Baloo fonts",
+  "type": "game",
+  "status": "active",
+  "lastActivityAt": "2026-04-01T12:00:00Z",
+  "goals": [
+    {
+      "id": "goal-1",
+      "title": "Add interactive forest creatures to discover",
+      "description": "Populate the rainbow forest with animated creatures that children can find and interact with, turning exploration into a collection game",
+      "status": "completed",
+      "priority": "high",
+      "tasks": [
+        {
+          "id": "task-1-1",
+          "title": "Create 6 animated forest creatures with canvas sprites",
+          "status": "completed",
+          "priority": "high",
+          "command": "In Projects/kokos-rainbow-forest/index.html, add 6 canvas-drawn forest creatures: a rainbow unicorn, a sparkle butterfly, a singing bird, a glowing mushroom fairy, a friendly fox, and a bouncing bunny. Each creature should have a simple idle animation (bobbing, glowing, fluttering). Draw them procedurally on canvas using arcs, bezier curves, and gradients — no external image files. Scatter them at different positions in the forest scene.",
+          "verification": "Open localhost:3000/Projects/kokos-rainbow-forest/, dismiss the title screen, and verify 6 different animated creatures are visible in the forest. Each should have a distinct idle animation.",
+          "dependsOn": [],
+          "completedAt": "2026-04-01T12:00:00Z",
+          "executionLog": "Added FOREST_CREATURES array with 6 creatures (unicorn, butterfly_magic, singing_bird, mushroom_fairy, friendly_fox, bouncing_bunny). Each drawn procedurally with canvas arcs, ellipses, bezier curves, and gradients. Positioned at unique baseX/baseY percentages. Idle animations: bob via sin(time), glow via radial gradient alpha modulation, wing flap for butterfly, hop for bunny, musical notes for bird."
+        },
+        {
+          "id": "task-1-2",
+          "title": "Add tap-to-discover interaction with creature info popup",
+          "status": "completed",
+          "priority": "high",
+          "command": "In Projects/kokos-rainbow-forest/index.html, add click/tap detection on each creature. When tapped, show a friendly popup with the creature's name, a fun fact (e.g. 'Sparkle butterflies leave trails of rainbow dust!'), and a 'Discovered!' badge. Track discovered creatures in localStorage. Show a collection counter in the corner (e.g. '3/6 Friends Found').",
+          "verification": "Open the game, tap on 3 different creatures. Verify each shows a popup with name and fun fact. Verify the counter updates to '3/6'. Refresh the page and verify the count persists.",
+          "dependsOn": ["task-1-1"],
+          "completedAt": "2026-04-01T12:00:00Z",
+          "executionLog": "Added click handler on canvas checking distance to each creature (35px radius). showCreaturePopup() creates fixed HTML popup with creature name, fun fact, and Discovered badge. discoveredCreatures array persisted to localStorage 'koko_discovered'. Collection counter drawn on canvas ('X/6 Friends Found'). Golden sparkle indicator on discovered creatures."
+        }
+      ]
+    },
+    {
+      "id": "goal-2",
+      "title": "Add a rainbow color-mixing mini-game",
+      "description": "Children mix colors by tapping on rainbow arcs to learn about color blending in a playful way",
+      "status": "completed",
+      "priority": "medium",
+      "tasks": [
+        {
+          "id": "task-2-1",
+          "title": "Create a color mixing canvas interaction",
+          "status": "completed",
+          "priority": "medium",
+          "command": "In Projects/kokos-rainbow-forest/index.html, add a mini-game mode where children tap two colors from a rainbow palette to mix them. Show the resulting color in a large paint splash animation on the canvas. Include 6 'recipes' to discover (red+yellow=orange, blue+yellow=green, etc.). Track discovered mixes and show them in a palette collection. Trigger this mode from a paintbrush button on the main screen.",
+          "verification": "Open the game, tap the paintbrush button to enter color mixing. Tap red then yellow and verify an orange splash animation appears. Verify the palette collection shows the discovered mix.",
+          "dependsOn": [],
+          "completedAt": "2026-04-01T12:00:00Z",
+          "executionLog": "Added color mixing mini-game with enterColorMix()/exitColorMix() toggle. 4-color palette (red, blue, yellow, white) drawn as circles at bottom. 6 color recipes (red+yellow=orange, blue+yellow=green, etc.). Tap two colors to mix — result shown as expanding splash animation with name. discoveredMixes persisted to localStorage 'koko_mixes'. Paintbrush button (🎨) added to controls bar. ESC or top-area tap exits."
+        }
+      ]
+    },
+    {
+      "id": "goal-3",
+      "title": "Add background music and sound effects",
+      "description": "Create an immersive audio landscape with gentle background music and interaction sounds",
+      "status": "completed",
+      "priority": "low",
+      "tasks": [
+        {
+          "id": "task-3-1",
+          "title": "Add synthesized background music using Web Audio API",
+          "status": "completed",
+          "priority": "low",
+          "command": "In Projects/kokos-rainbow-forest/index.html, create a gentle looping background melody using Web Audio API OscillatorNodes. Use a pentatonic scale (C, D, E, G, A) with soft sine waves and slow tempo for a dreamy forest feel. Add a music on/off toggle button in the top corner. Music should start only after user interaction (click/tap) to comply with autoplay policies.",
+          "verification": "Open the game, tap to start. Verify gentle background music begins playing. Toggle the music button off and verify silence. Toggle on and verify music resumes.",
+          "dependsOn": [],
+          "completedAt": "2026-04-01T12:00:00Z",
+          "executionLog": "Added Web Audio API music system using pentatonic scale (C4 D4 E4 G4 A4) with random octave variation. Sine wave oscillators with gentle gain envelope. Notes play at 1.5-2.5s intervals via setInterval. startMusic()/stopMusic() functions. Music toggle button (🎵) added to controls bar with opacity toggle. Music starts on first user click to comply with autoplay policies."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "techStack": ["html", "js", "canvas"],
+    "entryPoint": "index.html",
+    "hasTests": false,
+    "deployedTo": null
+  }
+}
